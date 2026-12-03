@@ -64,6 +64,11 @@ No.
 
 == Screenshots ==
 
+1. The in-content “On this page” card, built from the post’s headings and placed before the first section.
+2. On a wide screen, the floating table of contents sits in a column beside the text and highlights the section you are reading.
+3. On a narrow screen, the floating copy collapses to a corner button that opens the list of sections.
+4. The settings screen under Settings → Auto Floating TOC: minimum headings, heading levels, title, floating copy, and post types.
+
 == Changelog ==
 
 = 1.0.1 =

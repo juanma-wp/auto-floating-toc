@@ -1,5 +1,7 @@
 # Auto Floating TOC
 
+![Auto Floating TOC wordmark: a document icon with a yellow table-of-contents card, beside the prompt “~/ Auto Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
+
 A WordPress plugin that builds a table of contents from post headings and shows a floating copy while you read.
 
 When a post (or any public post type you enable) has enough headings, the plugin inserts a TOC before the first section. As the in-content card scrolls away, a floating copy stays with you: a column beside the text on wide screens, or a compact button in the corner on smaller ones. The current section is highlighted.

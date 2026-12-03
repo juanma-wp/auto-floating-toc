@@ -267,6 +267,8 @@ class AFTOC_Toc {
 	private function build_markup( $entries, $post_id ) {
 		$label    = $this->get_label( $post_id );
 		$floating = $this->settings->get_param( 'floating' ) ? 'true' : 'false';
+		$layout   = (string) apply_filters( 'aftoc_float_layout', 'auto' );
+		$layout   = 'corner' === $layout ? 'corner' : 'auto';
 		$n        = 0;
 		$items    = '';
 		$open     = false;
@@ -294,7 +296,7 @@ class AFTOC_Toc {
 		}
 		$items .= ( $sub ? '</ol>' : '' ) . ( $open ? '</li>' : '' );
 
-		return '<nav class="aftoc" aria-labelledby="aftoc-title" data-label="' . esc_attr( $label ) . '" data-floating="' . esc_attr( $floating ) . '">'
+		return '<nav class="aftoc" aria-labelledby="aftoc-title" data-label="' . esc_attr( $label ) . '" data-floating="' . esc_attr( $floating ) . '" data-layout="' . esc_attr( $layout ) . '">'
 			. '<p class="aftoc__title" id="aftoc-title">' . esc_html( $label ) . '</p>'
 			. '<ol class="aftoc__list">' . $items . '</ol></nav>';
 	}

@@ -1,6 +1,8 @@
 /**
  * Auto Floating TOC front-end.
- * - Clones the in-content TOC into a floating copy once the card has scrolled away.
+ * - Clones the in-content TOC into a floating copy once the card has scrolled away:
+ *   a column beside the text when the viewport has room (and nothing is in the way),
+ *   otherwise a corner button that opens a panel.
  * - Marks the section being read in both copies.
  */
 ( function () {
@@ -35,9 +37,10 @@
 	let toggle = null;
 	let current = null;
 	let panel = null;
+	let layout = null;
 
 	if ( enableFloat ) {
-		float = document.createElement( 'aside' );
+		float = document.createElement( 'nav' );
 		float.className = 'aftoc-float';
 		if ( label ) {
 			float.setAttribute( 'aria-label', label );
@@ -59,7 +62,8 @@
 		if ( panel && list ) {
 			panel.appendChild( list.cloneNode( true ) );
 		}
-		body.appendChild( float );
+		// Next to the content (not inside it) so layout rules of the content area do not apply.
+		body.insertAdjacentElement( 'afterend', float );
 
 		toggle = float.querySelector( '.aftoc-float__toggle' );
 		current = float.querySelector( '.aftoc-float__current' );
@@ -96,6 +100,57 @@
 				setOpen( false );
 			}
 		} );
+
+		// Inherit the page colours for the floating panel unless a stylesheet sets them.
+		const floatStyle = window.getComputedStyle( float );
+		if ( ! floatStyle.getPropertyValue( '--aftoc-float-bg' ).trim() ) {
+			// First opaque background behind the card (translucent ones would let the text show through).
+			let bg = '';
+			for ( let el = toc.parentElement; el; el = el.parentElement ) {
+				const c = window.getComputedStyle( el ).backgroundColor;
+				const m = c.match( /(?:,|\/)\s*([\d.]+)\s*\)$/ );
+				if ( c && 'transparent' !== c && ( ! m || parseFloat( m[ 1 ] ) >= 0.95 ) ) {
+					bg = c;
+					break;
+				}
+			}
+			if ( bg ) {
+				float.style.setProperty( '--aftoc-float-bg', bg );
+			}
+		}
+		if ( ! floatStyle.getPropertyValue( '--aftoc-float-fg' ).trim() ) {
+			float.style.setProperty( '--aftoc-float-fg', window.getComputedStyle( toc ).color );
+		}
+
+		// Column beside the text when there is room, else the corner button.
+		layout = function () {
+			let column = 'corner' !== toc.dataset.layout;
+			let left = 0;
+			let width = 0;
+			if ( column ) {
+				const gap = 36;
+				const edge = 24;
+				const view = document.documentElement.clientWidth;
+				left = toc.getBoundingClientRect().right + gap;
+				width = Math.min( 288, view - left - edge );
+				column = width >= 208;
+			}
+			if ( column ) {
+				// Something else (a sidebar, say) sits where the column would go: use the corner.
+				const hit = document.elementFromPoint( left + 8, window.innerHeight / 2 );
+				if ( hit && hit !== document.documentElement && hit !== document.body && ! hit.contains( toc ) ) {
+					column = false;
+				}
+			}
+			float.classList.toggle( 'is-column', column );
+			if ( column ) {
+				float.style.left = Math.round( left ) + 'px';
+				float.style.width = Math.round( width ) + 'px';
+			} else {
+				float.style.removeProperty( 'left' );
+				float.style.removeProperty( 'width' );
+			}
+		};
 	}
 
 	const allLinks = Array.from(
@@ -186,6 +241,15 @@
 		}
 	};
 	window.addEventListener( 'scroll', onScroll, { passive: true } );
-	window.addEventListener( 'resize', onScroll );
+	window.addEventListener( 'resize', function () {
+		if ( layout ) {
+			layout();
+		}
+		onScroll();
+	} );
+	if ( layout ) {
+		layout();
+		window.addEventListener( 'load', layout );
+	}
 	update();
 } )();

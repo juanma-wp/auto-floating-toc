@@ -78,6 +78,7 @@ The default stylesheet uses `currentColor` and inherited fonts. You can override
 - `--aftoc-bg`
 - `--aftoc-muted`
 - `--aftoc-radius`
+- `--aftoc-float-bg` and `--aftoc-float-fg` (background and text colour of the floating panel; by default taken from the page)
 
 ## Filters
 
@@ -128,6 +129,14 @@ add_filter( 'aftoc_entries', function ( $entries, $post_id ) {
 ### `aftoc_disable_css`
 
 Whether to skip enqueueing the default stylesheet (boolean). This also respects the “Disable default CSS” setting.
+
+### `aftoc_float_layout`
+
+Layout of the floating copy: `auto` (default) shows a column beside the text when there is room and nothing is in the way, otherwise a corner button; `corner` always uses the corner button.
+
+```php
+add_filter( 'aftoc_float_layout', fn() => 'corner' );
+```
 
 ### `aftoc_removed_blocks`
 

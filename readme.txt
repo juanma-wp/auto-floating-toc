@@ -5,7 +5,7 @@ Tags: table of contents, toc, headings, floating, accessibility
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ It is designed to work with block themes as well as classic themes: it hooks int
 * Floating copy with scroll highlighting, keyboard-friendly and respectful of reduced-motion preferences.
 * Optional hiding of a hand-written “Table of Contents” heading, a list of in-page links, or a core Table of Contents block.
 * Settings for minimum headings, levels, title, post types, and whether to load the default CSS.
-* Filters for developers (`aftoc_enabled`, `aftoc_label`, `aftoc_min_sections`, `aftoc_max_level`, `aftoc_entries`, `aftoc_disable_css`, `aftoc_removed_blocks`).
+* Filters for developers (`aftoc_enabled`, `aftoc_label`, `aftoc_min_sections`, `aftoc_max_level`, `aftoc_entries`, `aftoc_disable_css`, `aftoc_removed_blocks`, `aftoc_float_layout`).
 
 The default title is translatable (“On this page”). For a per-post language that is not the site locale, use the `aftoc_label` filter.
 
@@ -66,10 +66,19 @@ No.
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: the floating list now shows as a column beside the text on wide screens in block themes (it was placed off-screen when the content area was wider than the text column). It falls back to the corner button when there is not enough room or another element is in the way.
+* The floating panel now inherits the page background and text colour.
+* The floating copy is a `nav` landmark and is inserted right after the content area.
+* New filter `aftoc_float_layout` (`auto` or `corner`).
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes the floating table of contents not appearing on wide screens in block themes.
 
 = 1.0.0 =
 Initial release.

@@ -8,23 +8,23 @@
  */
 
 .aftoc,
+.aftoc-float,
+.aftoc-float__toggle,
+.aftoc-float__panel {
+	box-sizing: border-box;
+}
+
+.aftoc,
 .aftoc-float {
 	--aftoc-border: color-mix(in srgb, currentColor 22%, transparent);
 	--aftoc-accent: currentColor;
 	--aftoc-bg: color-mix(in srgb, currentColor 4%, transparent);
 	--aftoc-muted: color-mix(in srgb, currentColor 65%, transparent);
 	--aftoc-radius: 0.35rem;
-	box-sizing: border-box;
 }
 
 .aftoc-manual {
 	display: none !important;
-}
-
-.wp-block-post-content,
-.entry-content,
-.post-body {
-	position: relative;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -188,6 +188,7 @@
 	flex-direction: column;
 	align-items: flex-end;
 	width: min(22rem, calc(100vw - 2rem));
+	margin: 0;
 	transform: translateY(0.5rem);
 }
 
@@ -204,8 +205,8 @@
 	padding: 0.55rem 0.85rem;
 	border: 1px solid var(--aftoc-border);
 	border-radius: var(--aftoc-radius);
-	background: Canvas;
-	color: CanvasText;
+	background: var(--aftoc-float-bg, Canvas);
+	color: var(--aftoc-float-fg, CanvasText);
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
@@ -250,8 +251,8 @@
 	overscroll-behavior: contain;
 	border: 1px solid var(--aftoc-border);
 	border-radius: var(--aftoc-radius);
-	background: Canvas;
-	color: CanvasText;
+	background: var(--aftoc-float-bg, Canvas);
+	color: var(--aftoc-float-fg, CanvasText);
 	box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
 }
 
@@ -259,40 +260,41 @@
 	display: block;
 }
 
-/* Wide screens: a column to the right of the content, when there is room. */
-@media (min-width: 81.25rem) {
-	.aftoc-float {
-		position: absolute;
-		top: 0;
-		right: auto;
-		bottom: 0;
-		left: calc(100% + 2.25rem);
-		display: block;
-		width: min(18rem, calc(50vw - 25.5rem));
-		transform: translateX(0.5rem);
-		background: none;
-		box-shadow: none;
-	}
+/*
+ * Column beside the text. The script adds .is-column (and sets left/width) when
+ * the viewport has room to the right of the content and nothing is in the way.
+ */
+.aftoc-float.is-column {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 2rem);
+	right: auto;
+	bottom: auto;
+	display: block;
+	transform: translateX(0.5rem);
+	background: none;
+	box-shadow: none;
+}
 
-	.aftoc-float__toggle {
-		display: none;
-	}
+.aftoc-float.is-column.is-shown {
+	transform: none;
+}
 
-	.aftoc-float__panel {
-		position: sticky;
-		top: 2rem;
-		display: block;
-		max-height: calc(100vh - 4rem);
-		margin: 0;
-		padding: 0 0.25rem 0 0;
-		border: 0;
-		background: none;
-		box-shadow: none;
-	}
+.aftoc-float.is-column .aftoc-float__toggle {
+	display: none;
+}
+
+.aftoc-float.is-column .aftoc-float__panel {
+	display: block;
+	max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 4rem);
+	margin: 0;
+	padding: 0 0.25rem 0 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.aftoc-float,
+	.aftoc-float.is-column,
 	.aftoc-float__toggle {
 		transition: none;
 		transform: none;

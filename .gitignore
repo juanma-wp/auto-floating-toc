@@ -1,0 +1,23 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Dependencies and caches
+/vendor/
+/node_modules/
+.phpcs.cache
+.phpunit.result.cache
+/coverage/
+
+# Environment and secrets
+.env
+.env.*
+.wp-env.override.json
+
+# Logs
+*.log

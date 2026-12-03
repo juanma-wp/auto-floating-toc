@@ -1,0 +1,25 @@
+# Exclude development files from the WordPress.org / release zip.
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.distignore
+/.editorconfig
+/.phpcs.xml
+/.phpcs.xml.dist
+/phpcs.xml
+/phpcs.xml.dist
+/phpunit.xml
+/phpunit.xml.dist
+/tests
+/vendor
+/node_modules
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/.cursor
+/.vscode
+/.idea
+/playground
+/.wordpress-org

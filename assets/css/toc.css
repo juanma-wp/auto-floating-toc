@@ -1,0 +1,306 @@
+/**
+ * Auto Floating TOC — default styles.
+ *
+ * Uses inherited typography and currentColor so it follows the active theme
+ * (including block themes and dark backgrounds). Themes can override the
+ * --aftoc-* custom properties or dequeue this file (see the plugin setting
+ * “Disable default CSS”).
+ */
+
+.aftoc,
+.aftoc-float {
+	--aftoc-border: color-mix(in srgb, currentColor 22%, transparent);
+	--aftoc-accent: currentColor;
+	--aftoc-bg: color-mix(in srgb, currentColor 4%, transparent);
+	--aftoc-muted: color-mix(in srgb, currentColor 65%, transparent);
+	--aftoc-radius: 0.35rem;
+	box-sizing: border-box;
+}
+
+.aftoc-manual {
+	display: none !important;
+}
+
+.wp-block-post-content,
+.entry-content,
+.post-body {
+	position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.aftoc) {
+		scroll-behavior: smooth;
+	}
+}
+
+.aftoc ol,
+.aftoc-float ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aftoc a,
+.aftoc-float a {
+	display: flex;
+	gap: 0.6em;
+	color: inherit;
+	text-decoration: none;
+}
+
+.aftoc a:focus-visible,
+.aftoc-float a:focus-visible,
+.aftoc-float__toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.aftoc__title,
+.aftoc-float .aftoc__title {
+	margin: 0;
+	font-size: 0.8em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.aftoc__num {
+	flex: none;
+	min-width: 2ch;
+	font-size: 0.85em;
+	font-variant-numeric: tabular-nums;
+	line-height: inherit;
+	color: var(--aftoc-muted);
+	padding-top: 0.12em;
+}
+
+.aftoc .is-active,
+.aftoc-float .is-active {
+	font-weight: 700;
+	color: var(--aftoc-accent);
+}
+
+/* In-content card */
+.aftoc {
+	margin-block: 2em 2.25em;
+	padding: 0;
+	border: 1px solid var(--aftoc-border);
+	border-radius: var(--aftoc-radius);
+	background: var(--aftoc-bg);
+	font-size: 0.92em;
+	line-height: 1.4;
+}
+
+.aftoc > .aftoc__title {
+	padding: 0.7rem 1rem;
+	border-bottom: 1px solid var(--aftoc-border);
+}
+
+.aftoc > .aftoc__list {
+	padding: 0.85rem 1rem 1rem;
+}
+
+.aftoc .is-h2 + .is-h2 {
+	margin-top: 0.45rem;
+}
+
+.aftoc .is-h2 > a {
+	font-weight: 650;
+}
+
+.aftoc .aftoc__sub {
+	margin: 0.3rem 0 0 calc(2ch + 0.6em);
+	padding-left: 0.75rem;
+	border-left: 2px solid var(--aftoc-border);
+}
+
+.aftoc .is-h3 {
+	font-size: 0.94em;
+	color: var(--aftoc-muted);
+}
+
+.aftoc .is-h3 + .is-h3 {
+	margin-top: 0.2rem;
+}
+
+.aftoc a,
+.aftoc-float a {
+	padding-inline: 0.25em;
+	margin-inline: -0.25em;
+	border-radius: 0.2rem;
+}
+
+.aftoc a:hover,
+.aftoc-float a:hover {
+	text-decoration: underline;
+}
+
+/* Floating copy */
+.aftoc-float {
+	font-size: 0.875rem;
+	line-height: 1.35;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.aftoc-float.is-shown {
+	opacity: 1;
+	visibility: visible;
+}
+
+.aftoc-float .aftoc__title {
+	padding-bottom: 0.55rem;
+	margin-bottom: 0.55rem;
+	border-bottom: 1px solid var(--aftoc-border);
+}
+
+.aftoc-float .aftoc__list a {
+	padding: 0.28rem 0 0.28rem 0.55rem;
+	border-left: 3px solid transparent;
+	color: var(--aftoc-muted);
+}
+
+.aftoc-float .aftoc__list a.is-active {
+	border-left-color: var(--aftoc-accent);
+	color: var(--aftoc-accent);
+	font-weight: 700;
+}
+
+.aftoc-float .has-active > a .aftoc__num {
+	color: var(--aftoc-accent);
+}
+
+.aftoc-float .aftoc__sub {
+	padding-left: calc(2ch + 0.6em);
+}
+
+.aftoc-float .is-h3 {
+	font-size: 0.9em;
+}
+
+.aftoc-float {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 40;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	width: min(22rem, calc(100vw - 2rem));
+	transform: translateY(0.5rem);
+}
+
+.aftoc-float.is-shown {
+	transform: none;
+}
+
+.aftoc-float__toggle {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.15rem;
+	max-width: 100%;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid var(--aftoc-border);
+	border-radius: var(--aftoc-radius);
+	background: Canvas;
+	color: CanvasText;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.aftoc-float__kicker {
+	font-size: 0.72em;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.aftoc-float__kicker::after {
+	content: " ▴";
+}
+
+.aftoc-float.is-open .aftoc-float__kicker::after {
+	content: " ▾";
+}
+
+.aftoc-float__current {
+	max-width: 100%;
+	overflow: hidden;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.aftoc-float__current:empty {
+	display: none;
+}
+
+.aftoc-float__panel {
+	display: none;
+	order: -1;
+	width: 100%;
+	max-height: min(60vh, 32rem);
+	margin-bottom: 0.75rem;
+	padding: 0.9rem 1rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--aftoc-border);
+	border-radius: var(--aftoc-radius);
+	background: Canvas;
+	color: CanvasText;
+	box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.aftoc-float.is-open .aftoc-float__panel {
+	display: block;
+}
+
+/* Wide screens: a column to the right of the content, when there is room. */
+@media (min-width: 81.25rem) {
+	.aftoc-float {
+		position: absolute;
+		top: 0;
+		right: auto;
+		bottom: 0;
+		left: calc(100% + 2.25rem);
+		display: block;
+		width: min(18rem, calc(50vw - 25.5rem));
+		transform: translateX(0.5rem);
+		background: none;
+		box-shadow: none;
+	}
+
+	.aftoc-float__toggle {
+		display: none;
+	}
+
+	.aftoc-float__panel {
+		position: sticky;
+		top: 2rem;
+		display: block;
+		max-height: calc(100vh - 4rem);
+		margin: 0;
+		padding: 0 0.25rem 0 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aftoc-float,
+	.aftoc-float__toggle {
+		transition: none;
+		transform: none;
+	}
+}
+
+.wp-block-post-content :is(h2, h3, h4),
+.entry-content :is(h2, h3, h4),
+.post-body :is(h2, h3, h4) {
+	scroll-margin-top: 1.5rem;
+}

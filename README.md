@@ -1,5 +1,26 @@
 # Auto Floating TOC
 
+[![PHP Coding Standards](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml)
+[![PHPUnit](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml)
+[![Playwright](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/playwright.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/playwright.yml)
+[![Plugin Check](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/plugin-check.yml)
+[![Quality](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/quality.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/quality.yml)
+[![GitHub release](https://img.shields.io/github/v/release/juanma-wp/auto-floating-toc)](https://github.com/juanma-wp/auto-floating-toc/releases/latest)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](https://github.com/juanma-wp/auto-floating-toc/blob/main/LICENSE)
+[![Requires WordPress 6.3](https://img.shields.io/badge/WordPress-6.3%2B-21759b)](https://wordpress.org/)
+[![Tested up to WordPress 7.1](https://img.shields.io/badge/tested%20up%20to-WordPress%207.1-21759b)](https://wordpress.org/)
+[![Requires PHP 7.4](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
+[![Try it in Playground](https://img.shields.io/badge/Try%20it%20in%20Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/.wordpress-org/blueprints/blueprint.json)
+[![Landing page](https://img.shields.io/badge/Landing-auto--floating--toc.juanma.codes-111111)](https://auto-floating-toc.juanma.codes/)
+
+<!--
+Enable these once Auto Floating TOC is approved on WordPress.org (slug auto-floating-toc):
+
+<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="WordPress plugin version" src="https://img.shields.io/wordpress/plugin/v/auto-floating-toc"></a>
+<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="Active installs" src="https://img.shields.io/wordpress/plugin/installs/auto-floating-toc"></a>
+<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="WordPress.org rating" src="https://img.shields.io/wordpress/plugin/rating/auto-floating-toc"></a>
+-->
+
 ![Auto Floating TOC wordmark: a document icon with a yellow table-of-contents card, beside the prompt “~/ Auto Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
 
 A WordPress plugin that builds a table of contents from post headings and shows a floating copy while you read.

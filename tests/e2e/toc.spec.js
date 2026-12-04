@@ -5,7 +5,9 @@ test.beforeEach( async ( { page } ) => {
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 } );
 
-test( 'the floating TOC appears after the in-content card scrolls away', async ( { page } ) => {
+test( 'the floating TOC appears after the in-content card scrolls away', async ( {
+	page,
+} ) => {
 	await page.setViewportSize( { width: 1440, height: 900 } );
 	await page.goto( '/toc-basics/', { waitUntil: 'networkidle' } );
 
@@ -24,7 +26,9 @@ for ( const viewport of [
 	{ width: 1920, height: 1080 },
 	{ width: 1440, height: 900 },
 ] ) {
-	test( `desktop ${ viewport.width }x${ viewport.height } uses the side column`, async ( { page } ) => {
+	test( `desktop ${ viewport.width }x${ viewport.height } uses the side column`, async ( {
+		page,
+	} ) => {
 		await page.setViewportSize( viewport );
 		await page.goto( '/toc-basics/', { waitUntil: 'networkidle' } );
 		await scrollPastToc( page );
@@ -35,7 +39,9 @@ for ( const viewport of [
 		await expect( floating.locator( '.aftoc-float__panel' ) ).toBeVisible();
 	} );
 
-	test( `desktop ${ viewport.width }x${ viewport.height } stays a column on a wide title, image, and code`, async ( { page } ) => {
+	test( `desktop ${ viewport.width }x${ viewport.height } stays a column on a wide title, image, and code`, async ( {
+		page,
+	} ) => {
 		await page.setViewportSize( viewport );
 		await page.goto( '/toc-wide/', { waitUntil: 'networkidle' } );
 
@@ -43,7 +49,9 @@ for ( const viewport of [
 		const featured = page.locator( '.wp-block-post-featured-image' );
 		await expect( title ).toHaveClass( /alignwide/ );
 		await expect( featured ).toHaveClass( /alignwide/ );
-		await expect( page.locator( '.wp-block-code.alignwide' ) ).toBeVisible();
+		await expect(
+			page.locator( '.wp-block-code.alignwide' )
+		).toBeVisible();
 
 		await scrollHeadingAboveOffset( page, 'wide-fourth' );
 
@@ -53,7 +61,9 @@ for ( const viewport of [
 	} );
 }
 
-test( 'a narrow screen uses the corner button and its panel', async ( { page } ) => {
+test( 'a narrow screen uses the corner button and its panel', async ( {
+	page,
+} ) => {
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.goto( '/toc-basics/', { waitUntil: 'networkidle' } );
 	await scrollPastToc( page );
@@ -80,14 +90,26 @@ test( 'the active section changes while scrolling', async ( { page } ) => {
 	await page.goto( '/toc-basics/', { waitUntil: 'networkidle' } );
 
 	await scrollHeadingAboveOffset( page, 'choosing-headings' );
-	await expect( page.locator( '.aftoc a[href="#choosing-headings"]' ) ).toHaveClass( /is-active/ );
-	await expect( page.locator( '.aftoc-float a[href="#choosing-headings"]' ) ).toHaveAttribute( 'aria-current', 'location' );
-	await expect( page.locator( '.aftoc a[href="#what-next"]' ) ).not.toHaveClass( /is-active/ );
+	await expect(
+		page.locator( '.aftoc a[href="#choosing-headings"]' )
+	).toHaveClass( /is-active/ );
+	await expect(
+		page.locator( '.aftoc-float a[href="#choosing-headings"]' )
+	).toHaveAttribute( 'aria-current', 'location' );
+	await expect(
+		page.locator( '.aftoc a[href="#what-next"]' )
+	).not.toHaveClass( /is-active/ );
 
 	await scrollHeadingAboveOffset( page, 'what-next' );
-	await expect( page.locator( '.aftoc a[href="#what-next"]' ) ).toHaveClass( /is-active/ );
-	await expect( page.locator( '.aftoc a[href="#choosing-headings"]' ) ).not.toHaveClass( /is-active/ );
-	await expect( page.locator( '.aftoc-float a[href="#what-next"]' ) ).toHaveAttribute( 'aria-current', 'location' );
+	await expect( page.locator( '.aftoc a[href="#what-next"]' ) ).toHaveClass(
+		/is-active/
+	);
+	await expect(
+		page.locator( '.aftoc a[href="#choosing-headings"]' )
+	).not.toHaveClass( /is-active/ );
+	await expect(
+		page.locator( '.aftoc-float a[href="#what-next"]' )
+	).toHaveAttribute( 'aria-current', 'location' );
 } );
 
 test( 'an in-content anchor scrolls to that heading', async ( { page } ) => {
@@ -97,7 +119,9 @@ test( 'an in-content anchor scrolls to that heading', async ( { page } ) => {
 	await page.locator( '.aftoc a[href="#what-next"]' ).click();
 	await expect( page ).toHaveURL( /#what-next$/ );
 
-	const top = await page.locator( '#what-next' ).evaluate( ( el ) => el.getBoundingClientRect().top );
+	const top = await page
+		.locator( '#what-next' )
+		.evaluate( ( el ) => el.getBoundingClientRect().top );
 	expect( top ).toBeGreaterThan( -5 );
 	expect( top ).toBeLessThan( 280 );
 } );

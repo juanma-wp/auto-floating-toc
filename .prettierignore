@@ -1,0 +1,16 @@
+build
+node_modules
+vendor
+assets/js/toc.js
+assets/js/toc.asset.php
+package-lock.json
+coverage
+playwright-report
+test-results
+blob-report
+languages
+.github
+playground
+.wordpress-org
+composer.json
+tests/e2e/blueprint.json

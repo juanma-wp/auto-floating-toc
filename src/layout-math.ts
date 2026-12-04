@@ -54,8 +54,8 @@ const BOX_TAGS =
 /**
  * Whether a border box intersects the viewport. Matches the front-end helper.
  *
- * @param rect            Border box.
- * @param viewportHeight  window.innerHeight.
+ * @param rect           Border box.
+ * @param viewportHeight window.innerHeight.
  */
 export function isOnScreen(
 	rect: ClientRectLike,
@@ -99,11 +99,11 @@ export function shouldShowFloat(
  * The last section wins when the viewport is at the bottom of the document
  * and that heading is anywhere above the fold.
  *
- * @param tops            Viewport top of each target, in order.
- * @param line            Reading line.
- * @param atBottom        True when the document is scrolled to the end.
- * @param lastTop         Viewport top of the last target.
- * @param viewportHeight  window.innerHeight.
+ * @param tops           Viewport top of each target, in order.
+ * @param line           Reading line.
+ * @param atBottom       True when the document is scrolled to the end.
+ * @param lastTop        Viewport top of the last target.
+ * @param viewportHeight window.innerHeight.
  */
 export function activeSectionIndex(
 	tops: readonly number[],

@@ -19,6 +19,10 @@
 /composer.lock
 /package.json
 /package-lock.json
+/playwright.config.js
+/playwright-report
+/test-results
+/blob-report
 /.cursor
 /.vscode
 /.idea

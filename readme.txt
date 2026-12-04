@@ -5,7 +5,7 @@ Tags: table of contents, toc, headings, floating, accessibility
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ No.
 
 == Changelog ==
 
+= 1.0.2 =
+* Fix: on wide screens the floating list could stay a corner button when a wide title, featured image or code block sat where the side column goes, even after that block had scrolled away. The layout is now checked again while you scroll (and on resize), the floating copy itself is ignored, and the side column starts to the right of the content area and of any wide block on screen. The corner button is still used when there is not enough room beside the content.
+
 = 1.0.1 =
 * Fix: the floating list now shows as a column beside the text on wide screens in block themes (it was placed off-screen when the content area was wider than the text column). It falls back to the corner button when there is not enough room or another element is in the way.
 * The floating panel now inherits the page background and text colour.
@@ -81,6 +84,9 @@ No.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes the floating table of contents showing as a corner button on wide screens when the page has a wide title, featured image or code blocks.
 
 = 1.0.1 =
 Fixes the floating table of contents not appearing on wide screens in block themes.

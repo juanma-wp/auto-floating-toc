@@ -1,0 +1,32 @@
+name: JS build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: JS build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build and typecheck
+        run: npm run build
+
+      - name: Require the committed bundle to match the build
+        run: git diff --exit-code -- assets/js/toc.js assets/js/toc.asset.php

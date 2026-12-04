@@ -74,6 +74,7 @@ No.
 = 1.0.2 =
 * Fix: on wide screens the floating list could stay a corner button when a wide title, featured image or code block sat where the side column goes, even after that block had scrolled away. The layout is now checked again while you scroll (and on resize), the floating copy itself is ignored, and the side column starts to the right of the content area and of any wide block on screen. The corner button is still used when there is not enough room beside the content.
 * The default stylesheet follows the active block theme’s presets when those CSS variables exist (base and contrast colors, the body font, the small font size, spacing steps 30 and 40, and border-radius presets), and keeps the previous values as fallbacks. The `--aftoc-*` properties remain the override layer, including `--aftoc-float-bg` and `--aftoc-float-fg`.
+* Internal: the front-end script is built from TypeScript. What you see while reading is unchanged.
 
 = 1.0.1 =
 * Fix: the floating list now shows as a column beside the text on wide screens in block themes (it was placed off-screen when the content area was wider than the text column). It falls back to the corner button when there is not enough room or another element is in the way.

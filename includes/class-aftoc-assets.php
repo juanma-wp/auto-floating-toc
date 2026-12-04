@@ -63,12 +63,27 @@ class AFTOC_Assets {
 			);
 		}
 
-		$js_path = AFTOC_DIR . 'assets/js/toc.js';
+		$asset_path = AFTOC_DIR . 'assets/js/toc.asset.php';
+		$asset      = require $asset_path;
+		if ( ! is_array( $asset ) ) {
+			$asset = array();
+		}
+
+		$dependencies = array();
+		if ( isset( $asset['dependencies'] ) && is_array( $asset['dependencies'] ) ) {
+			$dependencies = $asset['dependencies'];
+		}
+
+		$version = AFTOC_VERSION;
+		if ( isset( $asset['version'] ) ) {
+			$version = (string) $asset['version'];
+		}
+
 		wp_enqueue_script(
 			'aftoc-toc',
 			plugins_url( 'assets/js/toc.js', AFTOC_FILE ),
-			array(),
-			(string) filemtime( $js_path ),
+			$dependencies,
+			$version,
 			array(
 				'strategy'  => 'defer',
 				'in_footer' => true,

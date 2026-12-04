@@ -1,10 +1,39 @@
 /**
  * Auto Floating TOC — default styles.
  *
- * Uses inherited typography and currentColor so it follows the active theme
- * (including block themes and dark backgrounds). Themes can override the
- * --aftoc-* custom properties or dequeue this file (see the plugin setting
- * “Disable default CSS”).
+ * The --aftoc-* custom properties are the public override layer. Their defaults
+ * follow the active block theme’s theme.json variables when those exist, and
+ * the previous values when they do not (classic themes, or a missing slug).
+ *
+ * Colors. Border, accent and muted stay on currentColor so they track the
+ * text actually in effect, including a companion rule that sets
+ * --aftoc-float-fg. Twenty Twenty-Five, Twenty Twenty-Four and Twenty
+ * Twenty-Three all paint body text with --wp--preset--color--contrast and
+ * the page with --wp--preset--color--base; their accent/primary presets are
+ * decorative (yellow, beige, neon) and are not used for text. --base tints
+ * the card. The floating panel reads --aftoc-float-bg / --aftoc-float-fg when
+ * a companion stylesheet or the front-end script sets them, otherwise --base
+ * / --contrast, then Canvas / CanvasText. Those two properties are not set
+ * here, so a companion can keep setting them.
+ *
+ * Font family, first slug that exists: --wp--preset--font-family--body
+ * (Twenty Twenty-Four), --wp--preset--font-family--system-font (Twenty
+ * Twenty-Three), --wp--preset--font-family--manrope (Twenty Twenty-Five),
+ * then inherit. Font size uses --wp--preset--font-size--small.
+ *
+ * Spacing steps are not the same size across those themes, so only
+ * --wp--preset--spacing--30 (padding) and --40 (outer margin) are used.
+ *
+ * Radius, first slug that exists: --wp--preset--border-radius--small, --10,
+ * --20, else 0.35rem. Those three themes do not ship radius presets.
+ * Core shadow presets are opaque black offsets, so --aftoc-shadow stays a
+ * soft shadow tinted with currentColor. Opt in with
+ * --aftoc-shadow: var(--wp--preset--shadow--natural).
+ *
+ * --wp--style--global--content-size caps the in-content card.
+ * --wp--style--global--wide-size is not used to size the floating column:
+ * the column sits beside the text measure, and a wide-size cap collapses it
+ * when the viewport is only a little wider than the wide measure.
  */
 
 .aftoc,
@@ -18,9 +47,14 @@
 .aftoc-float {
 	--aftoc-border: color-mix(in srgb, currentColor 22%, transparent);
 	--aftoc-accent: currentColor;
-	--aftoc-bg: color-mix(in srgb, currentColor 4%, transparent);
+	--aftoc-bg: color-mix(in srgb, currentColor 4%, var(--wp--preset--color--base, transparent));
 	--aftoc-muted: color-mix(in srgb, currentColor 65%, transparent);
-	--aftoc-radius: 0.35rem;
+	--aftoc-radius: var(--wp--preset--border-radius--small, var(--wp--preset--border-radius--10, var(--wp--preset--border-radius--20, 0.35rem)));
+	--aftoc-font-family: var(--wp--preset--font-family--body, var(--wp--preset--font-family--system-font, var(--wp--preset--font-family--manrope, inherit)));
+	--aftoc-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
+	--aftoc-pad: var(--wp--preset--spacing--30, 1rem);
+	--aftoc-gap: var(--wp--preset--spacing--40, 2em);
+	font-family: var(--aftoc-font-family);
 }
 
 .aftoc-manual {
@@ -82,22 +116,23 @@
 
 /* In-content card */
 .aftoc {
-	margin-block: 2em 2.25em;
+	max-width: var(--wp--style--global--content-size, none);
+	margin-block: var(--aftoc-gap) var(--aftoc-gap-end, var(--wp--preset--spacing--40, 2.25em));
 	padding: 0;
 	border: 1px solid var(--aftoc-border);
 	border-radius: var(--aftoc-radius);
 	background: var(--aftoc-bg);
-	font-size: 0.92em;
+	font-size: var(--aftoc-font-size, var(--wp--preset--font-size--small, 0.92em));
 	line-height: 1.4;
 }
 
 .aftoc > .aftoc__title {
-	padding: 0.7rem 1rem;
+	padding: calc(var(--aftoc-pad) * 0.7) var(--aftoc-pad);
 	border-bottom: 1px solid var(--aftoc-border);
 }
 
 .aftoc > .aftoc__list {
-	padding: 0.85rem 1rem 1rem;
+	padding: calc(var(--aftoc-pad) * 0.85) var(--aftoc-pad) var(--aftoc-pad);
 }
 
 .aftoc .is-h2 + .is-h2 {
@@ -137,7 +172,7 @@
 
 /* Floating copy */
 .aftoc-float {
-	font-size: 0.875rem;
+	font-size: var(--aftoc-font-size, var(--wp--preset--font-size--small, 0.875rem));
 	line-height: 1.35;
 	opacity: 0;
 	visibility: hidden;
@@ -202,15 +237,15 @@
 	align-items: flex-start;
 	gap: 0.15rem;
 	max-width: 100%;
-	padding: 0.55rem 0.85rem;
+	padding: calc(var(--aftoc-pad) * 0.55) calc(var(--aftoc-pad) * 0.85);
 	border: 1px solid var(--aftoc-border);
 	border-radius: var(--aftoc-radius);
-	background: var(--aftoc-float-bg, Canvas);
-	color: var(--aftoc-float-fg, CanvasText);
+	background: var(--aftoc-float-bg, var(--wp--preset--color--base, Canvas));
+	color: var(--aftoc-float-fg, var(--wp--preset--color--contrast, CanvasText));
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
-	box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
+	box-shadow: var(--aftoc-shadow);
 }
 
 .aftoc-float__kicker {
@@ -246,14 +281,14 @@
 	width: 100%;
 	max-height: min(60vh, 32rem);
 	margin-bottom: 0.75rem;
-	padding: 0.9rem 1rem;
+	padding: calc(var(--aftoc-pad) * 0.9) var(--aftoc-pad);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	border: 1px solid var(--aftoc-border);
 	border-radius: var(--aftoc-radius);
-	background: var(--aftoc-float-bg, Canvas);
-	color: var(--aftoc-float-fg, CanvasText);
-	box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, currentColor 16%, transparent);
+	background: var(--aftoc-float-bg, var(--wp--preset--color--base, Canvas));
+	color: var(--aftoc-float-fg, var(--wp--preset--color--contrast, CanvasText));
+	box-shadow: var(--aftoc-shadow);
 }
 
 .aftoc-float.is-open .aftoc-float__panel {
@@ -304,5 +339,5 @@
 .wp-block-post-content :is(h2, h3, h4),
 .entry-content :is(h2, h3, h4),
 .post-body :is(h2, h3, h4) {
-	scroll-margin-top: 1.5rem;
+	scroll-margin-top: var(--wp--preset--spacing--30, 1.5rem);
 }

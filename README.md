@@ -73,14 +73,18 @@ All options live under **Settings → Auto Floating TOC**. They are stored in th
 | Post types | `post` | Public post types on which the TOC may appear (pages and custom types can be enabled). |
 | Disable default CSS | off | Do not load the plugin stylesheet. Use this if the theme provides its own styles. |
 
-The default stylesheet uses `currentColor` and inherited fonts. You can override these CSS custom properties in your theme, or disable the default CSS and write your own:
+The default stylesheet uses the active block theme’s `theme.json` variables when they exist, and `currentColor`, `inherit`, or the previous sizes when they do not. You can override these CSS custom properties in your theme, or disable the default CSS and write your own:
 
-- `--aftoc-border`
-- `--aftoc-accent`
-- `--aftoc-bg`
-- `--aftoc-muted`
-- `--aftoc-radius`
-- `--aftoc-float-bg` and `--aftoc-float-fg` (background and text colour of the floating panel; by default taken from the page)
+- `--aftoc-border`, `--aftoc-accent`, `--aftoc-muted` (default to `currentColor`, which tracks contrast and any `--aftoc-float-fg`)
+- `--aftoc-bg` (a light mix of `currentColor` and `--wp--preset--color--base`)
+- `--aftoc-radius` (radius presets `small`, `10`, `20`, else `0.35rem`)
+- `--aftoc-font-family` (preset `body`, then `system-font`, then `manrope`, else `inherit`)
+- `--aftoc-font-size` (preset `small`, else the previous size; inherits, so it is not set on the element)
+- `--aftoc-pad` and `--aftoc-gap` (spacing presets `30` and `40`)
+- `--aftoc-shadow` (soft shadow; set it to `var(--wp--preset--shadow--natural)` to use the core shadow preset)
+- `--aftoc-float-bg` and `--aftoc-float-fg` (not set by the stylesheet, so a companion plugin can keep setting them; otherwise the theme `--base` / `--contrast` colors, then the page)
+
+The in-content card is capped at `--wp--style--global--content-size`. The floating column is positioned in script beside the text, not from `--wp--style--global--wide-size`, because a wide-size cap collapses the column on viewports only a little wider than that measure.
 
 ## Filters
 

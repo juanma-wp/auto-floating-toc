@@ -1,0 +1,28 @@
+name: Plugin Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the plugin
+        run: bash bin/build-plugin.sh build/auto-floating-toc
+
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/auto-floating-toc
+          # Errors fail the job. Warnings stay visible and do not fail it.
+          ignore-warnings: true
+          include-experimental: false

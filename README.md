@@ -157,7 +157,7 @@ Requirements for contributing code:
 - PHP 7.4 or later
 - WordPress 6.3 or later (a local site, [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/), or similar)
 
-PHP coding style follows the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/). A GitHub Actions workflow runs PHPCS with those standards on pushes and pull requests to `main`.
+PHP coding style follows the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/). GitHub Actions runs PHPCS, PHPUnit, and Playwright on pushes and pull requests to `main`. See [Testing](#testing).
 
 To run PHPCS locally:
 
@@ -168,6 +168,36 @@ $(composer global config home --quiet)/vendor/bin/phpcs --standard=WordPress --e
 ```
 
 `.distignore` lists files that should be left out of a release zip (Git metadata, GitHub Actions, Playground blueprints, WordPress.org preview assets, and other development files). The plugin’s WordPress.org readme is `readme.txt`. See [Live demo](#live-demo) for Playground commands.
+
+## Testing
+
+PHPUnit covers heading parsing, anchor ids, TOC insertion, and settings sanitization. It uses the WordPress test library. The database user below is the one `composer install-tests` expects (user `wp`, password `wp`, host `127.0.0.1`).
+
+```bash
+composer install
+composer install-tests
+composer test
+```
+
+To match the versions in `readme.txt`, install the suite for WordPress 6.3 (Requires at least, with PHP 7.4) or 7.1 (Tested up to). If that database already exists, the installer asks before replacing it:
+
+```bash
+yes | WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true bash bin/install-wp-tests.sh wordpress_test wp wp 127.0.0.1 6.3
+yes | WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true bash bin/install-wp-tests.sh wordpress_test wp wp 127.0.0.1 7.1
+composer test
+```
+
+GitHub Actions runs those two combinations: PHP 7.4 with WordPress 6.3, and PHP 8.3 with WordPress 7.1.
+
+Playwright drives a real WordPress site with the plugin active. `npm run test:e2e` boots it through the Playground CLI (no Docker), installs Twenty Twenty-Five and Twenty Twenty-Four, and checks the side column, the wide-block layout, the mobile panel, the active heading, anchor jumps, and screenshots of the in-content TOC, the column, and the open panel on both themes.
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm run test:e2e
+```
+
+`npm run wp:start` serves that site at <http://127.0.0.1:9400/toc-basics/> if you want to look at it yourself. PHPCS is unchanged and still runs on its own workflow. Tests, Composer files, npm files, and Playwright config are listed in `.distignore`, so they stay out of the release zip.
 
 ## Contributing
 

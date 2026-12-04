@@ -1,0 +1,23 @@
+{
+	"name": "juanma-wp/auto-floating-toc",
+	"description": "Builds a table of contents from post headings and shows a floating copy while you read.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^2.0"
+	},
+	"scripts": {
+		"install-tests": "bash bin/install-wp-tests.sh wordpress_test wp wp 127.0.0.1 latest",
+		"test": "phpunit"
+	},
+	"config": {
+		"sort-packages": true,
+		"platform": {
+			"php": "7.4.33"
+		}
+	}
+}

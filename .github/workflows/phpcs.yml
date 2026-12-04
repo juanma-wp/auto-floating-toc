@@ -29,4 +29,5 @@ jobs:
           composer global require --dev "wp-coding-standards/wpcs:^3.1" "dealerdirect/phpcodesniffer-composer-installer:^1.0"
 
       - name: Run PHPCS
-        run: "$(composer global config home --quiet)/vendor/bin/phpcs" -q --standard=WordPress --extensions=php --ignore=vendor,node_modules --report=checkstyle . | cs2pr
+        run: |
+          "$(composer global config home --quiet)/vendor/bin/phpcs" -q --standard=WordPress --extensions=php --ignore=vendor,node_modules --report=checkstyle . | cs2pr

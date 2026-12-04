@@ -1,0 +1,14 @@
+{
+	"name": "auto-floating-toc",
+	"private": true,
+	"description": "Development scripts for the Auto Floating TOC plugin.",
+	"scripts": {
+		"wp:start": "wp-playground-cli server --port=9400 --workers=1 --php=8.3 --mount=${PWD}:/wordpress/wp-content/plugins/auto-floating-toc --blueprint=tests/e2e/blueprint.json",
+		"test:e2e": "playwright test",
+		"test:e2e:update": "playwright test --update-snapshots"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.58.2",
+		"@wp-playground/cli": "^3.1.67"
+	}
+}

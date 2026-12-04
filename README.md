@@ -1,5 +1,7 @@
 # Auto Floating TOC
 
+![Auto Floating TOC wordmark: a document icon with a yellow table-of-contents card, beside the prompt “~/ Auto Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
+
 A WordPress plugin that builds a table of contents from post headings and shows a floating copy while you read.
 
 When a post (or any public post type you enable) has enough headings, the plugin inserts a TOC before the first section. As the in-content card scrolls away, a floating copy stays with you: a column beside the text on wide screens, or a compact button in the corner on smaller ones. The current section is highlighted.
@@ -71,14 +73,18 @@ All options live under **Settings → Auto Floating TOC**. They are stored in th
 | Post types | `post` | Public post types on which the TOC may appear (pages and custom types can be enabled). |
 | Disable default CSS | off | Do not load the plugin stylesheet. Use this if the theme provides its own styles. |
 
-The default stylesheet uses `currentColor` and inherited fonts. You can override these CSS custom properties in your theme, or disable the default CSS and write your own:
+The default stylesheet uses the active block theme’s `theme.json` variables when they exist, and `currentColor`, `inherit`, or the previous sizes when they do not. You can override these CSS custom properties in your theme, or disable the default CSS and write your own:
 
-- `--aftoc-border`
-- `--aftoc-accent`
-- `--aftoc-bg`
-- `--aftoc-muted`
-- `--aftoc-radius`
-- `--aftoc-float-bg` and `--aftoc-float-fg` (background and text colour of the floating panel; by default taken from the page)
+- `--aftoc-border`, `--aftoc-accent`, `--aftoc-muted` (default to `currentColor`, which tracks contrast and any `--aftoc-float-fg`)
+- `--aftoc-bg` (a light mix of `currentColor` and `--wp--preset--color--base`)
+- `--aftoc-radius` (radius presets `small`, `10`, `20`, else `0.35rem`)
+- `--aftoc-font-family` (preset `body`, then `system-font`, then `manrope`, else `inherit`)
+- `--aftoc-font-size` (preset `small`, else the previous size; inherits, so it is not set on the element)
+- `--aftoc-pad` and `--aftoc-gap` (spacing presets `30` and `40`)
+- `--aftoc-shadow` (soft shadow; set it to `var(--wp--preset--shadow--natural)` to use the core shadow preset)
+- `--aftoc-float-bg` and `--aftoc-float-fg` (not set by the stylesheet, so a companion plugin can keep setting them; otherwise the theme `--base` / `--contrast` colors, then the page)
+
+The in-content card is capped at `--wp--style--global--content-size`. The floating column is positioned in script beside the text, not from `--wp--style--global--wide-size`, because a wide-size cap collapses the column on viewports only a little wider than that measure.
 
 ## Filters
 
@@ -151,7 +157,7 @@ Requirements for contributing code:
 - PHP 7.4 or later
 - WordPress 6.3 or later (a local site, [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/), or similar)
 
-PHP coding style follows the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/). A GitHub Actions workflow runs PHPCS with those standards on pushes and pull requests to `main`.
+PHP coding style follows the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/). GitHub Actions runs PHPCS, PHPUnit, and Playwright on pushes and pull requests to `main`. See [Testing](#testing).
 
 To run PHPCS locally:
 
@@ -162,6 +168,36 @@ $(composer global config home --quiet)/vendor/bin/phpcs --standard=WordPress --e
 ```
 
 `.distignore` lists files that should be left out of a release zip (Git metadata, GitHub Actions, Playground blueprints, WordPress.org preview assets, and other development files). The plugin’s WordPress.org readme is `readme.txt`. See [Live demo](#live-demo) for Playground commands.
+
+## Testing
+
+PHPUnit covers heading parsing, anchor ids, TOC insertion, and settings sanitization. It uses the WordPress test library. The database user below is the one `composer install-tests` expects (user `wp`, password `wp`, host `127.0.0.1`).
+
+```bash
+composer install
+composer install-tests
+composer test
+```
+
+To match the versions in `readme.txt`, install the suite for WordPress 6.3 (Requires at least, with PHP 7.4) or 7.1 (Tested up to). If that database already exists, the installer asks before replacing it:
+
+```bash
+yes | WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true bash bin/install-wp-tests.sh wordpress_test wp wp 127.0.0.1 6.3
+yes | WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true bash bin/install-wp-tests.sh wordpress_test wp wp 127.0.0.1 7.1
+composer test
+```
+
+GitHub Actions runs those two combinations: PHP 7.4 with WordPress 6.3, and PHP 8.3 with WordPress 7.1.
+
+Playwright drives a real WordPress site with the plugin active. `npm run test:e2e` boots it through the Playground CLI (no Docker), installs Twenty Twenty-Five and Twenty Twenty-Four, and checks the side column, the wide-block layout, the mobile panel, the active heading, anchor jumps, and screenshots of the in-content TOC, the column, and the open panel on both themes.
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm run test:e2e
+```
+
+`npm run wp:start` serves that site at <http://127.0.0.1:9400/toc-basics/> if you want to look at it yourself. PHPCS is unchanged and still runs on its own workflow. Tests, Composer files, npm files, and Playwright config are listed in `.distignore`, so they stay out of the release zip.
 
 ## Contributing
 

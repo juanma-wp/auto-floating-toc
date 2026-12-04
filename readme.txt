@@ -5,7 +5,7 @@ Tags: table of contents, toc, headings, floating, accessibility
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,16 @@ No.
 
 == Screenshots ==
 
+1. The in-content “On this page” card, built from the post’s headings and placed before the first section.
+2. On a wide screen, the floating table of contents sits in a column beside the text and highlights the section you are reading.
+3. On a narrow screen, the floating copy collapses to a corner button that opens the list of sections.
+4. The settings screen under Settings → Auto Floating TOC: minimum headings, heading levels, title, floating copy, and post types.
+
 == Changelog ==
+
+= 1.0.2 =
+* Fix: on wide screens the floating list could stay a corner button when a wide title, featured image or code block sat where the side column goes, even after that block had scrolled away. The layout is now checked again while you scroll (and on resize), the floating copy itself is ignored, and the side column starts to the right of the content area and of any wide block on screen. The corner button is still used when there is not enough room beside the content.
+* The default stylesheet follows the active block theme’s presets when those CSS variables exist (base and contrast colors, the body font, the small font size, spacing steps 30 and 40, and border-radius presets), and keeps the previous values as fallbacks. The `--aftoc-*` properties remain the override layer, including `--aftoc-float-bg` and `--aftoc-float-fg`.
 
 = 1.0.1 =
 * Fix: the floating list now shows as a column beside the text on wide screens in block themes (it was placed off-screen when the content area was wider than the text column). It falls back to the corner button when there is not enough room or another element is in the way.
@@ -76,6 +85,9 @@ No.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes the floating table of contents showing as a corner button on wide screens when the page has a wide title, featured image or code blocks.
 
 = 1.0.1 =
 Fixes the floating table of contents not appearing on wide screens in block themes.

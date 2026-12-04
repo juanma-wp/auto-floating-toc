@@ -118,9 +118,9 @@ function consider(
 /**
  * Right edge of the content the column must clear.
  *
- * @param toc    In-content TOC.
- * @param body   Content area.
- * @param isOwn  True for the floating copy and its descendants.
+ * @param toc   In-content TOC.
+ * @param body  Content area.
+ * @param isOwn True for the floating copy and its descendants.
  */
 export function contentRight(
 	toc: Element,
@@ -133,11 +133,14 @@ export function contentRight(
 		right = consider( child, toc, isOwn, right );
 	} );
 	if ( article !== body ) {
-		Array.prototype.forEach.call( article.children, ( sibling: Element ) => {
-			if ( sibling !== body && ! sibling.contains( body ) ) {
-				right = consider( sibling, toc, isOwn, right );
+		Array.prototype.forEach.call(
+			article.children,
+			( sibling: Element ) => {
+				if ( sibling !== body && ! sibling.contains( body ) ) {
+					right = consider( sibling, toc, isOwn, right );
+				}
 			}
-		} );
+		);
 	}
 	if ( ! body.contains( toc ) || body === toc ) {
 		right = consider( body, toc, isOwn, right );

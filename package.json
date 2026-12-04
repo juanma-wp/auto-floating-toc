@@ -4,6 +4,8 @@
 	"description": "Development scripts for the Auto Floating TOC plugin.",
 	"scripts": {
 		"build": "wp-scripts build && node bin/stamp-toc-asset.js && tsc --noEmit",
+		"lint:js": "wp-scripts lint-js",
+		"format": "wp-scripts format",
 		"wp:start": "wp-playground-cli server --port=9400 --workers=1 --php=8.3 --mount=${PWD}:/wordpress/wp-content/plugins/auto-floating-toc --blueprint=tests/e2e/blueprint.json",
 		"test:e2e": "playwright test",
 		"test:e2e:update": "playwright test --update-snapshots"

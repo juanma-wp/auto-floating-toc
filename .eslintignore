@@ -1,0 +1,8 @@
+build
+node_modules
+vendor
+assets/js/toc.js
+coverage
+playwright-report
+test-results
+blob-report

@@ -23,6 +23,10 @@
 /src
 /tsconfig.json
 /webpack.config.js
+/.eslintrc.js
+/.eslintignore
+/.prettierrc.js
+/.prettierignore
 /playwright-report
 /test-results
 /blob-report

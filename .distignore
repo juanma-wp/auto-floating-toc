@@ -12,6 +12,7 @@
 /phpunit.xml
 /phpunit.xml.dist
 /tests
+/bin
 /vendor
 /node_modules
 /composer.json

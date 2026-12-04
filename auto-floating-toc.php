@@ -3,7 +3,7 @@
  * Plugin Name:       Auto Floating TOC
  * Plugin URI:        https://wordpress.org/plugins/auto-floating-toc/
  * Description:       Builds a table of contents from post headings and shows a floating copy while you read.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            JuanMa Garrido
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AFTOC_VERSION', '1.0.1' );
+define( 'AFTOC_VERSION', '1.0.2' );
 define( 'AFTOC_FILE', __FILE__ );
 define( 'AFTOC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AFTOC_URL', plugin_dir_url( __FILE__ ) );

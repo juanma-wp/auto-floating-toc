@@ -123,23 +123,162 @@
 		}
 
 		// Column beside the text when there is room, else the corner button.
+		const GAP = 36;
+		const EDGE = 24;
+		const MIN_COLUMN = 208;
+		const MAX_COLUMN = 288;
+
+		const isOwn = function ( el ) {
+			return el === float || float.contains( el );
+		};
+
+		const onScreen = function ( r ) {
+			return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+		};
+
+		const paintsBox = function ( el ) {
+			if ( /^(IMG|SVG|VIDEO|IFRAME|CANVAS|PICTURE|OBJECT|EMBED|TABLE|PRE|HR|INPUT|TEXTAREA|SELECT|BUTTON)$/.test( el.tagName.toUpperCase() ) ) {
+				return true;
+			}
+			const cs = window.getComputedStyle( el );
+			const bg = cs.backgroundColor;
+			const m = bg.match( /(?:,|\/)\s*([\d.]+)\s*\)$/ );
+			const hasBg = ( bg && 'transparent' !== bg && ( ! m || parseFloat( m[ 1 ] ) > 0.05 ) ) || 'none' !== cs.backgroundImage;
+			const hasBorder = [ 'Top', 'Right', 'Bottom', 'Left' ].some( function ( side ) {
+				return parseFloat( cs[ 'border' + side + 'Width' ] ) > 0 && 'none' !== cs[ 'border' + side + 'Style' ];
+			} );
+			return hasBg || hasBorder || 'none' !== cs.boxShadow;
+		};
+
+		// Right edge of what `el` draws: its border box when it paints a box
+		// (background, border, shadow, image, frame), otherwise the box around its contents.
+		const paintedRight = function ( el ) {
+			const rect = el.getBoundingClientRect();
+			if ( paintsBox( el ) ) {
+				return rect.right;
+			}
+			let right = rect.left;
+			Array.prototype.forEach.call( el.childNodes, function ( node ) {
+				if ( node.nodeType === 1 ) {
+					if ( isOwn( node ) || 'none' === window.getComputedStyle( node ).display ) {
+						return;
+					}
+					if ( onScreen( node.getBoundingClientRect() ) ) {
+						right = Math.max( right, paintedRight( node ) );
+					}
+				} else if ( node.nodeType === 3 && node.nodeValue.trim() ) {
+					const range = document.createRange();
+					range.selectNodeContents( node );
+					const rects = range.getClientRects();
+					for ( let i = 0; i < rects.length; i++ ) {
+						right = Math.max( right, rects[ i ].right );
+					}
+				}
+			} );
+			return right;
+		};
+
+		const article = body.closest( 'article' ) || body;
+
+		const contentRight = function () {
+			let right = toc.getBoundingClientRect().right;
+			const consider = function ( el ) {
+				if ( isOwn( el ) || el.contains( toc ) ) {
+					return;
+				}
+				const r = el.getBoundingClientRect();
+				if ( ! onScreen( r ) || 'none' === window.getComputedStyle( el ).display ) {
+					return;
+				}
+				const pr = paintedRight( el );
+				right = Math.max( right, pr );
+			};
+			Array.prototype.forEach.call( body.children, consider );
+			if ( article !== body ) {
+				Array.prototype.forEach.call( article.children, function ( sib ) {
+					if ( sib !== body && ! sib.contains( body ) ) {
+						consider( sib );
+					}
+				} );
+			}
+			// The content area's own box (not when it is a wrapper around a narrower
+			// column, and only while part of it is on screen).
+			if ( ! body.contains( toc ) || body === toc ) {
+				consider( body );
+			} else {
+				const r = body.getBoundingClientRect();
+				const columns = Array.prototype.filter.call( body.children, function ( child ) {
+					return ! isOwn( child );
+				} );
+				const fillsWidth = columns.some( function ( child ) {
+					return child.getBoundingClientRect().right >= r.right - 2;
+				} );
+				if ( fillsWidth && onScreen( r ) ) {
+					right = Math.max( right, r.right );
+				}
+			}
+			return right;
+		};
+
+		// Right edge of anything else drawn where the column would go (a sidebar, a
+		// widget), ignoring the floating copy itself and containers of the TOC.
+		const obstacleRight = function ( left, width ) {
+			let found = 0;
+			const x = left + Math.min( 8, width / 2 );
+			const step = 32;
+			const band = float.getBoundingClientRect();
+			const bandTop = Math.max( 0, band.top );
+			const bandBottom = Math.min( window.innerHeight, Math.max( band.bottom, bandTop + 1 ) );
+			float.style.pointerEvents = 'none';
+			try {
+				for ( let y = bandTop + step / 2; y < bandBottom; y += step ) {
+					const hits = document.elementsFromPoint( x, y );
+					for ( let j = 0; j < hits.length; j++ ) {
+						const hit = hits[ j ];
+						if ( hit === document.documentElement || hit === document.body || isOwn( hit ) || hit.contains( toc ) ) {
+							continue;
+						}
+						if ( article.contains( hit ) ) {
+							// Article blocks are already measured by contentRight().
+							break;
+						}
+						if ( hit.contains( article ) && ! paintsBox( hit ) ) {
+							// Transparent wrapper around the article (main, say).
+							continue;
+						}
+						const cs = window.getComputedStyle( hit );
+						if ( 'hidden' === cs.visibility ) {
+							continue;
+						}
+						const pr = paintedRight( hit );
+						if ( pr >= x ) {
+							found = Math.max( found, pr );
+						}
+						break;
+					}
+				}
+			} finally {
+				float.style.removeProperty( 'pointer-events' );
+			}
+			return found;
+		};
+
 		layout = function () {
 			let column = 'corner' !== toc.dataset.layout;
 			let left = 0;
 			let width = 0;
+			const view = document.documentElement.clientWidth;
 			if ( column ) {
-				const gap = 36;
-				const edge = 24;
-				const view = document.documentElement.clientWidth;
-				left = toc.getBoundingClientRect().right + gap;
-				width = Math.min( 288, view - left - edge );
-				column = width >= 208;
+				left = contentRight() + GAP;
+				width = Math.min( MAX_COLUMN, view - left - EDGE );
+				column = width >= MIN_COLUMN;
 			}
 			if ( column ) {
-				// Something else (a sidebar, say) sits where the column would go: use the corner.
-				const hit = document.elementFromPoint( left + 8, window.innerHeight / 2 );
-				if ( hit && hit !== document.documentElement && hit !== document.body && ! hit.contains( toc ) ) {
-					column = false;
+				const obstacle = obstacleRight( left, width );
+				if ( obstacle ) {
+					left = obstacle + GAP;
+					width = Math.min( MAX_COLUMN, view - left - EDGE );
+					column = width >= MIN_COLUMN;
 				}
 			}
 			float.classList.toggle( 'is-column', column );
@@ -236,6 +375,9 @@
 			ticking = true;
 			window.requestAnimationFrame( function () {
 				ticking = false;
+				if ( layout ) {
+					layout();
+				}
 				update();
 			} );
 		}

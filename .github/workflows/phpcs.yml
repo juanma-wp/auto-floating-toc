@@ -30,4 +30,4 @@ jobs:
 
       - name: Run PHPCS
         run: |
-          "$(composer global config home --quiet)/vendor/bin/phpcs" -q --standard=WordPress --extensions=php --ignore=vendor,node_modules --report=checkstyle . | cs2pr
+          "$(composer global config home --quiet)/vendor/bin/phpcs" -q --standard=WordPress --extensions=php --ignore=vendor,node_modules,*.asset.php --report=checkstyle . | cs2pr

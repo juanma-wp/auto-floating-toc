@@ -24,6 +24,13 @@ composer.json
 composer.lock
 package.json
 package-lock.json
+playwright.config.js
+src
+src/**
+tsconfig.json
+webpack.config.js
+bin
+bin/**
 .cursor
 .cursor/**
 .vscode

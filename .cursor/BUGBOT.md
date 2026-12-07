@@ -1,6 +1,6 @@
 # Review rules
 
-Auto Floating TOC is a small WordPress plugin. The PHP entry point is `auto-floating-toc.php`. Behavior lives in `includes/class-aftoc-*.php`. The front end is `assets/js/toc.js` and `assets/css/toc.css`, with no build step. The table of contents is generated when the post is rendered. It must not be written back into the saved post.
+Auto Floating TOC is a small WordPress plugin. The PHP entry point is `auto-floating-toc.php`. Behavior lives in `includes/class-aftoc-*.php`. The front end is authored in `src/` and built with `@wordpress/scripts` into the committed `assets/js/toc.js` bundle and `assets/js/toc.asset.php`. Styles stay in `assets/css/toc.css`. A git checkout and the release zip must work without a build step. The table of contents is generated when the post is rendered. It must not be written back into the saved post.
 
 Flag the items below as blocking unless the pull request explains the exception.
 
@@ -21,9 +21,9 @@ Flag the items below as blocking unless the pull request explains the exception.
 
 ## JavaScript and performance
 
-- Flag jQuery, `$`, or a `jquery` script dependency. `assets/js/toc.js` is one vanilla IIFE and is enqueued with no dependencies.
-- Flag a new `scroll` or `resize` listener that reads layout (`getBoundingClientRect`, `getComputedStyle`, `offsetWidth`) or writes it without the existing `requestAnimationFrame` gate (`ticking` / `onScroll` in `assets/js/toc.js`). Do not add a second unthrottled scroll handler.
-- Flag layout reads and writes interleaved inside a new loop. The existing `layout()` function is the one batched pass.
+- Flag jQuery, `$`, or a `jquery` script dependency. The bundle is a vanilla IIFE. It is enqueued with the dependency list in `assets/js/toc.asset.php`, which stays empty unless the source imports a WordPress package.
+- Flag a new `scroll` or `resize` listener that reads layout (`getBoundingClientRect`, `getComputedStyle`, `offsetWidth`) or writes it without the existing `requestAnimationFrame` gate (`ticking` / `onScroll` in `src/toc.ts`). Do not add a second unthrottled scroll handler.
+- Flag layout reads and writes interleaved inside a new loop. `placeFloat()` in `src/layout-dom.ts` is the one batched pass.
 
 ## Accessibility
 

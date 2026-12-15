@@ -34,7 +34,7 @@ Run this from a checkout of the repository, as someone who can administer it. It
 gh api \
   --method PUT \
   -H "Accept: application/vnd.github+json" \
-  /repos/juanma-wp/auto-floating-toc/branches/main/protection \
+  /repos/juanma-wp/juanma-floating-toc/branches/main/protection \
   --input - <<'EOF'
 {
   "required_status_checks": {

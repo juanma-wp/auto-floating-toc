@@ -20,7 +20,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "git:directory",
-        "url": "https://github.com/juanma-wp/auto-floating-toc",
+        "url": "https://github.com/juanma-wp/juanma-floating-toc",
         "ref": "main",
         "refType": "branch",
         "path": "/"

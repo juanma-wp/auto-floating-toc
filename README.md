@@ -1,16 +1,16 @@
 # Juanma Floating TOC
 
-[![PHP Coding Standards](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml)
-[![PHPUnit](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml)
-[![Playwright](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/playwright.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/playwright.yml)
-[![Plugin Check](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/plugin-check.yml)
-[![Quality](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/quality.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/quality.yml)
-[![GitHub release](https://img.shields.io/github/v/release/juanma-wp/auto-floating-toc)](https://github.com/juanma-wp/auto-floating-toc/releases/latest)
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](https://github.com/juanma-wp/auto-floating-toc/blob/main/LICENSE)
+[![PHP Coding Standards](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/phpcs.yml/badge.svg)](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/phpcs.yml)
+[![PHPUnit](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/phpunit.yml/badge.svg)](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/phpunit.yml)
+[![Playwright](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/playwright.yml/badge.svg)](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/playwright.yml)
+[![Plugin Check](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/plugin-check.yml)
+[![Quality](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/quality.yml/badge.svg)](https://github.com/juanma-wp/juanma-floating-toc/actions/workflows/quality.yml)
+[![GitHub release](https://img.shields.io/github/v/release/juanma-wp/juanma-floating-toc)](https://github.com/juanma-wp/juanma-floating-toc/releases/latest)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](https://github.com/juanma-wp/juanma-floating-toc/blob/main/LICENSE)
 [![Requires WordPress 6.3](https://img.shields.io/badge/WordPress-6.3%2B-21759b)](https://wordpress.org/)
 [![Tested up to WordPress 7.2](https://img.shields.io/badge/tested%20up%20to-WordPress%207.2-21759b)](https://wordpress.org/)
 [![Requires PHP 7.4](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
-[![Try it in Playground](https://img.shields.io/badge/Try%20it%20in%20Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/.wordpress-org/blueprints/blueprint.json)
+[![Try it in Playground](https://img.shields.io/badge/Try%20it%20in%20Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/juanma-floating-toc/main/.wordpress-org/blueprints/blueprint.json)
 [![Landing page](https://img.shields.io/badge/Landing-auto--floating--toc.juanma.codes-111111)](https://auto-floating-toc.juanma.codes/)
 
 <!--
@@ -56,10 +56,10 @@ The table of contents appears automatically on the front end when a matching pos
 
 ## Live demo
 
-Try Juanma Floating TOC in [WordPress Playground](https://playground.wordpress.net/) (no install required). These links load a blueprint from this repository, so they work once the repository is public at `https://github.com/juanma-wp/auto-floating-toc`.
+Try Juanma Floating TOC in [WordPress Playground](https://playground.wordpress.net/) (no install required). These links load a blueprint from this repository, so they work once the repository is public at `https://github.com/juanma-wp/juanma-floating-toc`.
 
-- [Open in Playground with Twenty Twenty-Five](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/playground/blueprint-tt5.json)
-- [Open in Playground with Twenty Twenty-Four](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/playground/blueprint-tt4.json)
+- [Open in Playground with Twenty Twenty-Five](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/juanma-floating-toc/main/playground/blueprint-tt5.json)
+- [Open in Playground with Twenty Twenty-Four](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/juanma-floating-toc/main/playground/blueprint-tt4.json)
 
 There is no Twenty Twenty-Six theme in the [WordPress.org theme directory](https://wordpress.org/themes/twentytwentysix/) (that URL returns 404). WordPress skipped a 2026 default theme, and the next official default (Ipsum) is not in the directory yet, so the second demo uses [Twenty Twenty-Four](https://wordpress.org/themes/twentytwentyfour/), the previous official default theme and the closest official alternative that is still listed.
 

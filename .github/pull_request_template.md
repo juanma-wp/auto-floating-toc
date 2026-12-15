@@ -19,7 +19,7 @@
 - [ ] Output is escaped, and settings or request input is sanitized and validated
 - [ ] Admin actions check a nonce and `manage_options` (the Settings API counts)
 - [ ] New PHP, hooks, and script handles use the `aftoc_` / `AFTOC_` prefix
-- [ ] User-facing copy uses the `auto-floating-toc` text domain
+- [ ] User-facing copy uses the `juanma-floating-toc` text domain
 - [ ] A bug fix has a test
 - [ ] `readme.txt` Changelog is updated, or this pull request has the `no-changelog` label
 - [ ] UI changes include screenshots

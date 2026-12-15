@@ -5,7 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-dest="${1:-build/auto-floating-toc}"
+dest="${1:-build/juanma-floating-toc}"
 rm -rf "$dest"
 mkdir -p "$dest"
 

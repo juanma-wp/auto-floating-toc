@@ -7,7 +7,8 @@
 #   release zip 39423   limit 50176  (49 KiB, about 27% of headroom)
 #
 # The asset limits are the sum of every file under that directory in the
-# release tree. The zip is the .distignore build, folder name auto-floating-toc.
+# release tree. The zip is the .distignore build: juanma-floating-toc-<version>.zip
+# with a top-level folder juanma-floating-toc/. The version comes from AFTOC_VERSION.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -16,14 +17,19 @@ js_limit=16384
 css_limit=11264
 zip_limit=50176
 
-dest="build/auto-floating-toc"
-archive="build/auto-floating-toc.zip"
+dest="build/juanma-floating-toc"
+version="$(sed -n "s/^define( 'AFTOC_VERSION', '\\([^']*\\)' );/\\1/p" juanma-floating-toc.php)"
+if [ -z "$version" ]; then
+	echo "Could not read AFTOC_VERSION from juanma-floating-toc.php" >&2
+	exit 1
+fi
+archive="build/juanma-floating-toc-${version}.zip"
 
 bash bin/build-plugin.sh "$dest"
 rm -f "$archive"
 (
 	cd build
-	zip -qr auto-floating-toc.zip auto-floating-toc
+	zip -qr "juanma-floating-toc-${version}.zip" juanma-floating-toc
 )
 
 sum_dir() {

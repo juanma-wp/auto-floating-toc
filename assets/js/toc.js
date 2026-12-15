@@ -1,5 +1,5 @@
 /**
- * Auto Floating TOC front-end.
+ * Juanma Floating TOC front-end.
  * - Clones the in-content TOC into a floating copy once the card has scrolled away:
  *   a column beside the text when the viewport has room (and nothing is in the way),
  *   otherwise a corner button that opens a panel.

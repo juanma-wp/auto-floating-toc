@@ -87,25 +87,25 @@ class AFTOC_Settings {
 
 		add_settings_section(
 			'aftoc_main',
-			__( 'Table of contents', 'auto-floating-toc' ),
+			__( 'Table of contents', 'juanma-floating-toc' ),
 			array( $this, 'render_section' ),
 			'aftoc'
 		);
 
-		add_settings_field( 'min_sections', __( 'Minimum headings', 'auto-floating-toc' ), array( $this, 'field_min_sections' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'max_level', __( 'Heading levels', 'auto-floating-toc' ), array( $this, 'field_max_level' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'label', __( 'Default title', 'auto-floating-toc' ), array( $this, 'field_label' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'floating', __( 'Floating copy', 'auto-floating-toc' ), array( $this, 'field_floating' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'hide_manual', __( 'Hide hand-written TOCs', 'auto-floating-toc' ), array( $this, 'field_hide_manual' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'post_types', __( 'Post types', 'auto-floating-toc' ), array( $this, 'field_post_types' ), 'aftoc', 'aftoc_main' );
-		add_settings_field( 'disable_css', __( 'Disable default CSS', 'auto-floating-toc' ), array( $this, 'field_disable_css' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'min_sections', __( 'Minimum headings', 'juanma-floating-toc' ), array( $this, 'field_min_sections' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'max_level', __( 'Heading levels', 'juanma-floating-toc' ), array( $this, 'field_max_level' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'label', __( 'Default title', 'juanma-floating-toc' ), array( $this, 'field_label' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'floating', __( 'Floating copy', 'juanma-floating-toc' ), array( $this, 'field_floating' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'hide_manual', __( 'Hide hand-written TOCs', 'juanma-floating-toc' ), array( $this, 'field_hide_manual' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'post_types', __( 'Post types', 'juanma-floating-toc' ), array( $this, 'field_post_types' ), 'aftoc', 'aftoc_main' );
+		add_settings_field( 'disable_css', __( 'Disable default CSS', 'juanma-floating-toc' ), array( $this, 'field_disable_css' ), 'aftoc', 'aftoc_main' );
 	}
 
 	/**
 	 * Settings section help text.
 	 */
 	public function render_section() {
-		echo '<p>' . esc_html__( 'The table of contents is generated when the content is rendered. It is not stored in the post.', 'auto-floating-toc' ) . '</p>';
+		echo '<p>' . esc_html__( 'The table of contents is generated when the content is rendered. It is not stored in the post.', 'juanma-floating-toc' ) . '</p>';
 	}
 
 	/**
@@ -173,8 +173,8 @@ class AFTOC_Settings {
 	 */
 	public function register_menu() {
 		add_options_page(
-			__( 'Auto Floating TOC', 'auto-floating-toc' ),
-			__( 'Auto Floating TOC', 'auto-floating-toc' ),
+			__( 'Juanma Floating TOC', 'juanma-floating-toc' ),
+			__( 'Juanma Floating TOC', 'juanma-floating-toc' ),
 			'manage_options',
 			'aftoc',
 			array( $this, 'render_page' )
@@ -191,7 +191,7 @@ class AFTOC_Settings {
 		$url = admin_url( 'options-general.php?page=aftoc' );
 		array_unshift(
 			$links,
-			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'auto-floating-toc' ) . '</a>'
+			'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'juanma-floating-toc' ) . '</a>'
 		);
 		return $links;
 	}
@@ -204,7 +204,7 @@ class AFTOC_Settings {
 			return;
 		}
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Auto Floating TOC', 'auto-floating-toc' ) . '</h1>';
+		echo '<h1>' . esc_html__( 'Juanma Floating TOC', 'juanma-floating-toc' ) . '</h1>';
 		echo '<form action="options.php" method="post">';
 		settings_fields( 'aftoc_settings_group' );
 		do_settings_sections( 'aftoc' );
@@ -218,7 +218,7 @@ class AFTOC_Settings {
 	public function field_min_sections() {
 		$value = (int) $this->get_param( 'min_sections' );
 		echo '<input name="' . esc_attr( self::OPTION ) . '[min_sections]" type="number" min="1" max="20" value="' . esc_attr( (string) $value ) . '" class="small-text" /> ';
-		echo '<p class="description">' . esc_html__( 'The TOC is inserted only when the content has at least this many top-level headings (h2).', 'auto-floating-toc' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The TOC is inserted only when the content has at least this many top-level headings (h2).', 'juanma-floating-toc' ) . '</p>';
 	}
 
 	/**
@@ -227,9 +227,9 @@ class AFTOC_Settings {
 	public function field_max_level() {
 		$value   = (int) $this->get_param( 'max_level' );
 		$choices = array(
-			2 => __( 'h2 only', 'auto-floating-toc' ),
-			3 => __( 'h2 and h3', 'auto-floating-toc' ),
-			4 => __( 'h2, h3 and h4', 'auto-floating-toc' ),
+			2 => __( 'h2 only', 'juanma-floating-toc' ),
+			3 => __( 'h2 and h3', 'juanma-floating-toc' ),
+			4 => __( 'h2, h3 and h4', 'juanma-floating-toc' ),
 		);
 		echo '<select name="' . esc_attr( self::OPTION ) . '[max_level]">';
 		foreach ( $choices as $level => $label ) {
@@ -243,8 +243,8 @@ class AFTOC_Settings {
 	 */
 	public function field_label() {
 		$value = (string) $this->get_param( 'label' );
-		echo '<input name="' . esc_attr( self::OPTION ) . '[label]" type="text" class="regular-text" value="' . esc_attr( $value ) . '" placeholder="' . esc_attr__( 'On this page', 'auto-floating-toc' ) . '" />';
-		echo '<p class="description">' . esc_html__( 'Leave empty to use the translated default (“On this page”). Developers can also filter aftoc_label per post.', 'auto-floating-toc' ) . '</p>';
+		echo '<input name="' . esc_attr( self::OPTION ) . '[label]" type="text" class="regular-text" value="' . esc_attr( $value ) . '" placeholder="' . esc_attr__( 'On this page', 'juanma-floating-toc' ) . '" />';
+		echo '<p class="description">' . esc_html__( 'Leave empty to use the translated default (“On this page”). Developers can also filter aftoc_label per post.', 'juanma-floating-toc' ) . '</p>';
 	}
 
 	/**
@@ -253,7 +253,7 @@ class AFTOC_Settings {
 	public function field_floating() {
 		$checked = (bool) $this->get_param( 'floating' );
 		echo '<label><input name="' . esc_attr( self::OPTION ) . '[floating]" type="checkbox" value="1" ' . checked( $checked, true, false ) . ' /> ';
-		echo esc_html__( 'Show a floating copy of the TOC once the in-content card has scrolled away.', 'auto-floating-toc' ) . '</label>';
+		echo esc_html__( 'Show a floating copy of the TOC once the in-content card has scrolled away.', 'juanma-floating-toc' ) . '</label>';
 	}
 
 	/**
@@ -262,7 +262,7 @@ class AFTOC_Settings {
 	public function field_hide_manual() {
 		$checked = (bool) $this->get_param( 'hide_manual' );
 		echo '<label><input name="' . esc_attr( self::OPTION ) . '[hide_manual]" type="checkbox" value="1" ' . checked( $checked, true, false ) . ' /> ';
-		echo esc_html__( 'Hide hand-written tables of contents (a “Table of Contents” heading, lists of in-page links, or a core Table of Contents block) when the automatic TOC is shown.', 'auto-floating-toc' ) . '</label>';
+		echo esc_html__( 'Hide hand-written tables of contents (a “Table of Contents” heading, lists of in-page links, or a core Table of Contents block) when the automatic TOC is shown.', 'juanma-floating-toc' ) . '</label>';
 	}
 
 	/**
@@ -284,6 +284,6 @@ class AFTOC_Settings {
 	public function field_disable_css() {
 		$checked = (bool) $this->get_param( 'disable_css' );
 		echo '<label><input name="' . esc_attr( self::OPTION ) . '[disable_css]" type="checkbox" value="1" ' . checked( $checked, true, false ) . ' /> ';
-		echo esc_html__( 'Do not load the plugin stylesheet. Use this if the theme provides its own styles.', 'auto-floating-toc' ) . '</label>';
+		echo esc_html__( 'Do not load the plugin stylesheet. Use this if the theme provides its own styles.', 'juanma-floating-toc' ) . '</label>';
 	}
 }

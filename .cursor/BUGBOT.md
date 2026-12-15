@@ -1,6 +1,6 @@
 # Review rules
 
-Auto Floating TOC is a small WordPress plugin. The PHP entry point is `auto-floating-toc.php`. Behavior lives in `includes/class-aftoc-*.php`. The front end is `assets/js/toc.js` and `assets/css/toc.css`, with no build step. The table of contents is generated when the post is rendered. It must not be written back into the saved post.
+Juanma Floating TOC is a small WordPress plugin. The PHP entry point is `juanma-floating-toc.php`. Behavior lives in `includes/class-aftoc-*.php`. The front end is `assets/js/toc.js` and `assets/css/toc.css`, with no build step. The table of contents is generated when the post is rendered. It must not be written back into the saved post.
 
 Flag the items below as blocking unless the pull request explains the exception.
 
@@ -13,7 +13,7 @@ Flag the items below as blocking unless the pull request explains the exception.
 ## Names and translations
 
 - Flag a new PHP function, class, constant, hook, script handle, or option that does not start with `aftoc_` or `AFTOC_`. Existing hooks are `aftoc_enabled`, `aftoc_label`, `aftoc_min_sections`, `aftoc_max_level`, `aftoc_entries`, `aftoc_disable_css`, `aftoc_removed_blocks`, and `aftoc_float_layout`.
-- Flag a translation function that omits the `auto-floating-toc` text domain, or uses a different one. New user-facing strings belong in `languages/auto-floating-toc.pot`.
+- Flag a translation function that omits the `juanma-floating-toc` text domain, or uses a different one. New user-facing strings belong in `languages/juanma-floating-toc.pot`.
 
 ## Runtime versions
 

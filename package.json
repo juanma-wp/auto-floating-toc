@@ -1,9 +1,10 @@
 {
-	"name": "auto-floating-toc",
+	"name": "juanma-floating-toc",
+	"version": "1.0.3",
 	"private": true,
-	"description": "Development scripts for the Auto Floating TOC plugin.",
+	"description": "Development scripts for the Juanma Floating TOC plugin.",
 	"scripts": {
-		"wp:start": "wp-playground-cli server --port=9400 --workers=1 --php=8.3 --mount=${PWD}:/wordpress/wp-content/plugins/auto-floating-toc --blueprint=tests/e2e/blueprint.json",
+		"wp:start": "wp-playground-cli server --port=9400 --workers=1 --php=8.3 --mount=${PWD}:/wordpress/wp-content/plugins/juanma-floating-toc --blueprint=tests/e2e/blueprint.json",
 		"test:e2e": "playwright test",
 		"test:e2e:update": "playwright test --update-snapshots"
 	},

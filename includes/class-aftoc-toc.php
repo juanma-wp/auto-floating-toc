@@ -52,7 +52,7 @@ class AFTOC_Toc {
 		}
 
 		/**
-		 * Filter whether Auto Floating TOC runs on the current request.
+		 * Filter whether Juanma Floating TOC runs on the current request.
 		 *
 		 * @param bool $enabled Whether to generate a TOC.
 		 */
@@ -68,7 +68,7 @@ class AFTOC_Toc {
 	public function get_label( $post_id ) {
 		$label = (string) $this->settings->get_param( 'label' );
 		if ( '' === $label ) {
-			$label = __( 'On this page', 'auto-floating-toc' );
+			$label = __( 'On this page', 'juanma-floating-toc' );
 		}
 
 		/**

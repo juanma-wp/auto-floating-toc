@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall Auto Floating TOC.
+ * Uninstall Juanma Floating TOC.
  *
  * @package Auto_Floating_TOC
  */

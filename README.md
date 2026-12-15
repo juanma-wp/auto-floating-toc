@@ -8,7 +8,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/juanma-wp/auto-floating-toc)](https://github.com/juanma-wp/auto-floating-toc/releases/latest)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](https://github.com/juanma-wp/auto-floating-toc/blob/main/LICENSE)
 [![Requires WordPress 6.3](https://img.shields.io/badge/WordPress-6.3%2B-21759b)](https://wordpress.org/)
-[![Tested up to WordPress 7.1](https://img.shields.io/badge/tested%20up%20to-WordPress%207.1-21759b)](https://wordpress.org/)
+[![Tested up to WordPress 7.2](https://img.shields.io/badge/tested%20up%20to-WordPress%207.2-21759b)](https://wordpress.org/)
 [![Requires PHP 7.4](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
 [![Try it in Playground](https://img.shields.io/badge/Try%20it%20in%20Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/.wordpress-org/blueprints/blueprint.json)
 [![Landing page](https://img.shields.io/badge/Landing-auto--floating--toc.juanma.codes-111111)](https://auto-floating-toc.juanma.codes/)
@@ -21,7 +21,7 @@ Enable these once Juanma Floating TOC is approved on WordPress.org (slug juanma-
 <a href="https://wordpress.org/plugins/juanma-floating-toc/"><img alt="WordPress.org rating" src="https://img.shields.io/wordpress/plugin/rating/juanma-floating-toc"></a>
 -->
 
-![Document icon with a yellow table-of-contents card, beside the prompt “~/ Auto Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
+![Document icon with a yellow table-of-contents card, beside the prompt “~/ Juanma Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
 
 A WordPress plugin that builds a table of contents from post headings and shows a floating copy while you read.
 

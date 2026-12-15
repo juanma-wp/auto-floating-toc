@@ -13,7 +13,7 @@ require_once ABSPATH . 'wp-admin/includes/plugin.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
-$aftoc_e2e_plugin = 'auto-floating-toc/auto-floating-toc.php';
+$aftoc_e2e_plugin = 'juanma-floating-toc/juanma-floating-toc.php';
 if ( ! is_plugin_active( $aftoc_e2e_plugin ) ) {
 	$aftoc_e2e_activated = activate_plugin( $aftoc_e2e_plugin );
 	if ( is_wp_error( $aftoc_e2e_activated ) ) {
@@ -22,7 +22,7 @@ if ( ! is_plugin_active( $aftoc_e2e_plugin ) ) {
 	}
 }
 
-$aftoc_e2e_mu_source = WP_PLUGIN_DIR . '/auto-floating-toc/tests/e2e/mu-plugins/aftoc-e2e.php';
+$aftoc_e2e_mu_source = WP_PLUGIN_DIR . '/juanma-floating-toc/tests/e2e/mu-plugins/aftoc-e2e.php';
 if ( ! is_dir( WPMU_PLUGIN_DIR ) ) {
 	wp_mkdir_p( WPMU_PLUGIN_DIR );
 }

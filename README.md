@@ -1,4 +1,4 @@
-# Auto Floating TOC
+# Juanma Floating TOC
 
 [![PHP Coding Standards](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpcs.yml)
 [![PHPUnit](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml/badge.svg)](https://github.com/juanma-wp/auto-floating-toc/actions/workflows/phpunit.yml)
@@ -8,20 +8,20 @@
 [![GitHub release](https://img.shields.io/github/v/release/juanma-wp/auto-floating-toc)](https://github.com/juanma-wp/auto-floating-toc/releases/latest)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](https://github.com/juanma-wp/auto-floating-toc/blob/main/LICENSE)
 [![Requires WordPress 6.3](https://img.shields.io/badge/WordPress-6.3%2B-21759b)](https://wordpress.org/)
-[![Tested up to WordPress 7.1](https://img.shields.io/badge/tested%20up%20to-WordPress%207.1-21759b)](https://wordpress.org/)
+[![Tested up to WordPress 7.2](https://img.shields.io/badge/tested%20up%20to-WordPress%207.2-21759b)](https://wordpress.org/)
 [![Requires PHP 7.4](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
 [![Try it in Playground](https://img.shields.io/badge/Try%20it%20in%20Playground-3858e9?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/.wordpress-org/blueprints/blueprint.json)
 [![Landing page](https://img.shields.io/badge/Landing-auto--floating--toc.juanma.codes-111111)](https://auto-floating-toc.juanma.codes/)
 
 <!--
-Enable these once Auto Floating TOC is approved on WordPress.org (slug auto-floating-toc):
+Enable these once Juanma Floating TOC is approved on WordPress.org (slug juanma-floating-toc):
 
-<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="WordPress plugin version" src="https://img.shields.io/wordpress/plugin/v/auto-floating-toc"></a>
-<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="Active installs" src="https://img.shields.io/wordpress/plugin/installs/auto-floating-toc"></a>
-<a href="https://wordpress.org/plugins/auto-floating-toc/"><img alt="WordPress.org rating" src="https://img.shields.io/wordpress/plugin/rating/auto-floating-toc"></a>
+<a href="https://wordpress.org/plugins/juanma-floating-toc/"><img alt="WordPress plugin version" src="https://img.shields.io/wordpress/plugin/v/juanma-floating-toc"></a>
+<a href="https://wordpress.org/plugins/juanma-floating-toc/"><img alt="Active installs" src="https://img.shields.io/wordpress/plugin/installs/juanma-floating-toc"></a>
+<a href="https://wordpress.org/plugins/juanma-floating-toc/"><img alt="WordPress.org rating" src="https://img.shields.io/wordpress/plugin/rating/juanma-floating-toc"></a>
 -->
 
-![Auto Floating TOC wordmark: a document icon with a yellow table-of-contents card, beside the prompt “~/ Auto Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
+![Document icon with a yellow table-of-contents card, beside the prompt “~/ Juanma Floating TOC” and the line “a floating table of contents that follows you”.](.github/brand/readme-header-1280x320.png)
 
 A WordPress plugin that builds a table of contents from post headings and shows a floating copy while you read.
 
@@ -48,22 +48,22 @@ The default title is translatable (“On this page”). For a per-post language 
 
 ## Installation
 
-1. Upload the `auto-floating-toc` folder to `/wp-content/plugins/`, or install the plugin from the WordPress Plugins screen once it is in the directory.
-2. Activate **Auto Floating TOC**.
-3. Optional: go to **Settings → Auto Floating TOC** to change heading levels, the title, or the post types.
+1. Upload the `juanma-floating-toc` folder to `/wp-content/plugins/`, or install the plugin from the WordPress Plugins screen once it is in the directory.
+2. Activate **Juanma Floating TOC**.
+3. Optional: go to **Settings → Juanma Floating TOC** to change heading levels, the title, or the post types.
 
 The table of contents appears automatically on the front end when a matching post has enough headings. You do not need to add a shortcode or a block.
 
 ## Live demo
 
-Try Auto Floating TOC in [WordPress Playground](https://playground.wordpress.net/) (no install required). These links load a blueprint from this repository, so they work once the repository is public at `https://github.com/juanma-wp/auto-floating-toc`.
+Try Juanma Floating TOC in [WordPress Playground](https://playground.wordpress.net/) (no install required). These links load a blueprint from this repository, so they work once the repository is public at `https://github.com/juanma-wp/auto-floating-toc`.
 
 - [Open in Playground with Twenty Twenty-Five](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/playground/blueprint-tt5.json)
 - [Open in Playground with Twenty Twenty-Four](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/juanma-wp/auto-floating-toc/main/playground/blueprint-tt4.json)
 
 There is no Twenty Twenty-Six theme in the [WordPress.org theme directory](https://wordpress.org/themes/twentytwentysix/) (that URL returns 404). WordPress skipped a 2026 default theme, and the next official default (Ipsum) is not in the directory yet, so the second demo uses [Twenty Twenty-Four](https://wordpress.org/themes/twentytwentyfour/), the previous official default theme and the closest official alternative that is still listed.
 
-Each public demo installs the plugin from the `main` branch of this repository, activates the theme, logs you in (the settings screen is at **Settings → Auto Floating TOC**), and opens a long sample post so you can see the in-content TOC and the floating copy.
+Each public demo installs the plugin from the `main` branch of this repository, activates the theme, logs you in (the settings screen is at **Settings → Juanma Floating TOC**), and opens a long sample post so you can see the in-content TOC and the floating copy.
 
 For local work, mount your working copy instead of installing from GitHub:
 
@@ -74,7 +74,7 @@ npx @wp-playground/cli@latest server --auto-mount --blueprint=playground/bluepri
 You can also mount the folder explicitly:
 
 ```bash
-npx @wp-playground/cli@latest server --mount=.:/wordpress/wp-content/plugins/auto-floating-toc --blueprint=playground/blueprint-local.json
+npx @wp-playground/cli@latest server --mount=.:/wordpress/wp-content/plugins/juanma-floating-toc --blueprint=playground/blueprint-local.json
 ```
 
 `.wordpress-org/blueprints/blueprint.json` is a starting point for the WordPress.org plugin directory live preview. The directory already installs the plugin under review, so that blueprint only sets the theme, demo content, login, and landing page. These Playground files are listed in `.distignore` so they stay out of the plugin release zip.
@@ -82,7 +82,7 @@ npx @wp-playground/cli@latest server --mount=.:/wordpress/wp-content/plugins/aut
 
 ## Settings
 
-All options live under **Settings → Auto Floating TOC**. They are stored in the `aftoc_settings` option and are removed on uninstall.
+All options live under **Settings → Juanma Floating TOC**. They are stored in the `aftoc_settings` option and are removed on uninstall.
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Developers can hook these filters to change behaviour without forking the plugin
 
 ### `aftoc_enabled`
 
-Whether Auto Floating TOC runs on the current request.
+Whether Juanma Floating TOC runs on the current request.
 
 ```php
 add_filter( 'aftoc_enabled', function ( $enabled ) {
@@ -171,7 +171,7 @@ Block names that should be dropped when a hand-written TOC is hidden (array of b
 
 ## Development
 
-This repository is the source of the plugin. The plugin root is the repository root (`auto-floating-toc.php`, `includes/`, `assets/`, `languages/`).
+This repository is the source of the plugin. The plugin root is the repository root (`juanma-floating-toc.php`, `includes/`, `assets/`, `languages/`).
 
 Requirements for contributing code:
 
@@ -233,4 +233,4 @@ Please do not include machine-generated vendor or `node_modules` directories in 
 
 ## License
 
-Auto Floating TOC is free software, released under the [GNU General Public License, version 2 or later](LICENSE). See `LICENSE` and `license.txt` for the full text.
+Juanma Floating TOC is free software, released under the [GNU General Public License, version 2 or later](LICENSE). See `LICENSE` and `license.txt` for the full text.

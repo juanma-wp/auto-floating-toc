@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Auto Floating TOC end-to-end",
+		"title": "Juanma Floating TOC end-to-end",
 		"author": "JuanMa Garrido",
 		"description": "Mounts the plugin, installs Twenty Twenty-Five and Twenty Twenty-Four, and seeds the posts the Playwright suite visits."
 	},
@@ -31,14 +31,14 @@
 		{
 			"step": "setSiteOptions",
 			"options": {
-				"blogname": "Auto Floating TOC",
+				"blogname": "Juanma Floating TOC",
 				"blogdescription": "End-to-end fixture",
 				"permalink_structure": "/%postname%/"
 			}
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-content/plugins/auto-floating-toc/tests/e2e/seed.php';"
+			"code": "<?php require '/wordpress/wp-content/plugins/juanma-floating-toc/tests/e2e/seed.php';"
 		}
 	]
 }

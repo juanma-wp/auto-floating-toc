@@ -1,5 +1,5 @@
 {
-	"name": "juanma-wp/auto-floating-toc",
+	"name": "juanma-wp/juanma-floating-toc",
 	"description": "Builds a table of contents from post headings and shows a floating copy while you read.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

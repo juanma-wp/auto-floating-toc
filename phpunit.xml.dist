@@ -10,7 +10,7 @@
 	convertWarningsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="auto-floating-toc">
+		<testsuite name="juanma-floating-toc">
 			<directory suffix=".php">./tests/phpunit</directory>
 		</testsuite>
 	</testsuites>

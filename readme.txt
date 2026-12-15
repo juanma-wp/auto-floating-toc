@@ -1,11 +1,11 @@
-=== Auto Floating TOC ===
+=== Juanma Floating TOC ===
 Contributors: juanmaguitar
 Donate link:
 Tags: table of contents, toc, headings, floating, accessibility
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Builds a table of contents from post headings and shows a floating copy while yo
 
 == Description ==
 
-Auto Floating TOC looks at the headings in a post (or any public post type you choose) and, when there are enough of them, inserts a table of contents before the first section. As the in-content card scrolls away, a floating copy stays with you: a column beside the text on wide screens, or a compact button in the corner on smaller ones. The current section is highlighted.
+Juanma Floating TOC looks at the headings in a post (or any public post type you choose) and, when there are enough of them, inserts a table of contents before the first section. As the in-content card scrolls away, a floating copy stays with you: a column beside the text on wide screens, or a compact button in the corner on smaller ones. The current section is highlighted.
 
 The TOC is generated when the content is rendered. Nothing is written back into the post, so you can switch the plugin off without leftover shortcodes or blocks.
 
@@ -32,9 +32,9 @@ The default title is translatable (“On this page”). For a per-post language 
 
 == Installation ==
 
-1. Upload the `auto-floating-toc` folder to `/wp-content/plugins/`, or install the plugin from the WordPress Plugins screen.
-2. Activate Auto Floating TOC.
-3. Optional: go to Settings → Auto Floating TOC to change heading levels, the title, or the post types.
+1. Upload the `juanma-floating-toc` folder to `/wp-content/plugins/`, or install the plugin from the WordPress Plugins screen.
+2. Activate Juanma Floating TOC.
+3. Optional: go to Settings → Juanma Floating TOC to change heading levels, the title, or the post types.
 
 == Frequently Asked Questions ==
 
@@ -48,7 +48,7 @@ No. Heading ids and the TOC markup are added when the post is displayed. The pos
 
 = How do I change the title on some posts? =
 
-Set a site-wide title under Settings → Auto Floating TOC, or use the `aftoc_label` filter to return a different string for a given post ID (for example from post meta or a multilingual plugin).
+Set a site-wide title under Settings → Juanma Floating TOC, or use the `aftoc_label` filter to return a different string for a given post ID (for example from post meta or a multilingual plugin).
 
 = The colors do not match my theme. =
 
@@ -67,9 +67,12 @@ No.
 1. The in-content “On this page” card, built from the post’s headings and placed before the first section.
 2. On a wide screen, the floating table of contents sits in a column beside the text and highlights the section you are reading.
 3. On a narrow screen, the floating copy collapses to a corner button that opens the list of sections.
-4. The settings screen under Settings → Auto Floating TOC: minimum headings, heading levels, title, floating copy, and post types.
+4. The settings screen under Settings → Juanma Floating TOC: minimum headings, heading levels, title, floating copy, and post types.
 
 == Changelog ==
+
+= 1.0.3 =
+* Rename the plugin to Juanma Floating TOC. The WordPress.org slug, text domain, main file, and release folder are now `juanma-floating-toc`. Developer hooks, the `aftoc_` prefix, CSS classes, and the `aftoc_settings` option are unchanged, so existing settings are kept.
 
 = 1.0.2 =
 * Fix: on wide screens the floating list could stay a corner button when a wide title, featured image or code block sat where the side column goes, even after that block had scrolled away. The layout is now checked again while you scroll (and on resize), the floating copy itself is ignored, and the side column starts to the right of the content area and of any wide block on screen. The corner button is still used when there is not enough room beside the content.
@@ -85,6 +88,9 @@ No.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Renames the plugin to Juanma Floating TOC. Settings and behavior are unchanged.
 
 = 1.0.2 =
 Fixes the floating table of contents showing as a corner button on wide screens when the page has a wide title, featured image or code blocks.

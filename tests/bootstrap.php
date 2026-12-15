@@ -21,7 +21,7 @@ require_once $aftoc_tests_dir . '/includes/functions.php';
  * Load the plugin as a must-use file so its hooks are registered.
  */
 function aftoc_tests_load_plugin() {
-	require dirname( __DIR__ ) . '/auto-floating-toc.php';
+	require dirname( __DIR__ ) . '/juanma-floating-toc.php';
 }
 tests_add_filter( 'muplugins_loaded', 'aftoc_tests_load_plugin' );
 
